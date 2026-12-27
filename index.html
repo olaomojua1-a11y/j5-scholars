@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>J5 Creative Scholars</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --gold: #c9a227;
+    --black: #171717;
+    --cream: #fffdf7;
+    --white: #ffffff;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: var(--black);
+    background: white;
+    line-height: 1.6;
+}
+
+header {
+    background: white;
+    padding: 12px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px #00000012;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+}
+
+.logo h2 {
+    font-family: Georgia, serif;
+    font-size: 21px;
+}
+
+.logo span {
+    display: block;
+    color: var(--gold);
+    letter-spacing: 3px;
+    font-size: 10px;
+}
+
+nav {
+    display: flex;
+    gap: 22px;
+    align-items: center;
+}
+
+nav a {
+    text-decoration: none;
+    color: black;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: var(--gold);
+}
+
+.hero {
+    min-height: 580px;
+    padding: 80px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    background: linear-gradient(120deg, #fffdf7, white);
+}
+
+.hero-text {
+    max-width: 600px;
+}
+
+.hero h1 {
+    font-size: clamp(40px, 6vw, 65px);
+    line-height: 1.1;
+    margin: 20px 0;
+}
+
+.hero h1 span {
+    color: var(--gold);
+}
+
+.hero p {
+    color: #666;
+    font-size: 18px;
+}
+
+.hero img {
+    width: 350px;
+    max-width: 100%;
+}
+
+.button {
+    display: inline-block;
+    padding: 13px 25px;
+    background: var(--gold);
+    color: black;
+    text-decoration: none;
+    border-radius: 30px;
+    margin-top: 25px;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+}
+
+.button:hover {
+    background: #e5c65c;
+}
+
+section {
+    padding: 85px 8%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-title h2 {
+    font-family: Georgia, serif;
+    font-size: 38px;
+}
+
+.section-title p {
+    color: #666;
+    margin-top: 10px;
+}
+
+.about {
+    background: white;
+    display: flex;
+    gap: 50px;
+    align-items: center;
+}
+
+.about-image {
+    flex: 1;
+    background: var(--black);
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    color: white;
+}
+
+.about-image img {
+    width: 230px;
+}
+
+.about-text {
+    flex: 1;
+}
+
+.about-text h2 {
+    font-family: Georgia, serif;
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.about-text p {
+    color: #666;
+    margin-bottom: 15px;
+}
+
+.programs {
+    background: var(--cream);
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px #0000000c;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+}
+
+.card h3 {
+    font-size: 23px;
+    margin: 15px 0;
+}
+
+.card p {
+    color: #666;
+}
+
+.icon {
+    font-size: 40px;
+}
+
+.admissions {
+    background: white;
+}
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.step {
+    padding: 25px;
+    border-top: 4px solid var(--gold);
+    background: var(--cream);
+    border-radius: 10px;
+}
+
+.step h3 {
+    margin: 15px 0;
+}
+
+.teachers {
+    background: var(--black);
+    color: white;
+    text-align: center;
+}
+
+.teachers p {
+    max-width: 700px;
+    margin: 15px auto;
+    color: #ddd;
+}
+
+.teachers h2 {
+    font-family: Georgia, serif;
+    font-size: 38px;
+}
+
+.contact {
+    background: var(--cream);
+}
+
+.contact-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+}
+
+.contact-info {
+    background: var(--black);
+    color: white;
+    padding: 35px;
+    border-radius: 15px;
+}
+
+.contact-info p {
+    margin: 15px 0;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+input, textarea, select {
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 15px;
+    width: 100%;
+}
+
+textarea {
+    height: 130px;
+}
+
+footer {
+    background: #111;
+    color: white;
+    padding: 30px 8%;
+    text-align: center;
+}
+
+footer span {
+    color: var(--gold);
+}
+
+.menu-btn {
+    display: none;
+    font-size: 25px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+@media(max-width: 850px) {
+    .menu-btn {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 85px;
+        left: 0;
+        width: 100%;
+        background: white;
+        padding: 25px;
+        flex-direction: column;
+    }
+
+    nav.open {
+        display: flex;
+    }
+
+    .hero, .about {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero img {
+        width: 250px;
+    }
+
+    .cards, .steps {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-container {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        <img src="assets/Scholars.png" alt="J5 Logo">
+        <h2>
+            J5 CREATIVE SCHOLARS
+            <span>LEARN • CREATE • EXCEL</span>
+        </h2>
+    </div>
+
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+    <nav id="navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About Us</a>
+        <a href="#programs">Programs</a>
+        <a href="#admissions">Admissions</a>
+        <a href="#teachers">Teachers</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<!-- HOME PAGE -->
+
+<section class="hero" id="home">
+
+    <div class="hero-text">
+        <p style="color:#b18b20;font-weight:bold;">
+            WELCOME TO J5 CREATIVE SCHOLARS
+        </p>
+
+        <h1>
+            Discover Your Potential.
+            <span>Shape Your Future.</span>
+        </h1>
+
+        <p>
+            Welcome to J5 Creative Scholars, where education,
+            creativity and innovation come together.
+            We believe every learner has the potential
+            to achieve something extraordinary.
+        </p>
+
+        <a href="#about" class="button">Discover J5</a>
+        <a href="#programs" class="button">Explore Programs</a>
+    </div>
+
+    <img src="assets/Scholars.png" alt="J5 Creative Scholars">
+</section>
+
+<!-- ABOUT US -->
+
+<section class="about" id="about">
+
+    <div class="about-image">
+        <img src="assets/Scholars.png" alt="J5 Logo">
+        <h2>Learn. Create. Excel.</h2>
+    </div>
+
+    <div class="about-text">
+        <h2>About J5 Creative Scholars</h2>
+
+        <p>
+            J5 Creative Scholars is an educational community
+            dedicated to inspiring learners to think creatively,
+            develop their abilities and achieve academic success.
+        </p>
+
+        <p>
+            Our vision is to provide an environment where students
+            can discover their talents, explore new ideas and
+            become confident lifelong learners.
+        </p>
+
+        <p>
+            We believe education is more than memorizing facts.
+            It is about understanding, creativity, discipline
+            and discovering what is possible.
+        </p>
+
+        <a href="#contact" class="button">Learn More</a>
+    </div>
+
+</section>
+
+<!-- PROGRAMS -->
+
+<section class="programs" id="programs">
+
+    <div class="section-title">
+        <h2>Our Programs</h2>
+        <p>Explore opportunities to learn, create and grow.</p>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="icon">📚</div>
+            <h3>Academic Learning</h3>
+            <p>
+                Develop strong foundations in mathematics,
+                English, science and other important subjects.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">💡</div>
+            <h3>Creative Development</h3>
+            <p>
+                Discover new ideas through creative projects,
+                problem-solving and innovative thinking.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🌟</div>
+            <h3>Personal Development</h3>
+            <p>
+                Build confidence, leadership, communication
+                and teamwork skills.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ADMISSIONS -->
+
+<section class="admissions" id="admissions">
+
+    <div class="section-title">
+        <h2>Admissions</h2>
+        <p>Start your learning journey with J5 Creative Scholars.</p>
+    </div>
+
+    <div class="steps">
+
+        <div class="step">
+            <h3>01. Get In Touch</h3>
+            <p>
+                Contact our school to learn about available
+                programs and admission requirements.
+            </p>
+        </div>
+
+        <div class="step">
+            <h3>02. Explore J5</h3>
+            <p>
+                Learn about our educational approach,
+                expectations and learning opportunities.
+            </p>
+        </div>
+
+        <div class="step">
+            <h3>03. Apply</h3>
+            <p>
+                Follow the official application process
+                to begin your journey.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- TEACHERS -->
+
+<section class="teachers" id="teachers">
+
+    <h2>Teachers & Staff</h2>
+
+    <p>
+        Welcome to the J5 Creative Scholars staff area.
+        This section can eventually include teacher resources,
+        lesson plans, school announcements, schedules
+        and educational materials.
+    </p>
+
+    <p>
+        Staff-only resources should be placed behind a secure
+        teacher login system rather than displayed publicly.
+    </p>
+
+    <a href="#contact" class="button">Staff Enquiries</a>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+
+    <div class="section-title">
+        <h2>Contact Us</h2>
+        <p>We would love to hear from you.</p>
+    </div>
+
+    <div class="contact-container">
+
+        <div class="contact-info">
+            <h2>Get In Touch</h2>
+
+            <p>
+                <strong>Email:</strong><br>
+                ADD-YOUR-SCHOOL-EMAIL@example.com
+            </p>
+
+            <p>
+                <strong>Address:</strong><br>
+                Add school address here.
+            </p>
+
+            <p>
+                <strong>Office Hours:</strong><br>
+                Add official office hours here.
+            </p>
+
+        </div>
+
+        <form id="contactForm">
+
+            <input type="text" placeholder="Your Name" required>
+
+            <input type="email" placeholder="Your Email" required>
+
+            <select>
+                <option>General Enquiry</option>
+                <option>Admissions</option>
+                <option>Programs</option>
+                <option>Other</option>
+            </select>
+
+            <textarea placeholder="Your Message" required></textarea>
+
+            <button type="submit" class="button">
+                Send Message
+            </button>
+
+            <p id="message"></p>
+
+        </form>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h2>J5 <span>CREATIVE SCHOLARS</span></h2>
+
+    <p>Learn • Create • Excel</p>
+
+    <p>
+        © <span id="year"></span> J5 Creative Scholars.
+        All Rights Reserved.
+    </p>
+
+</footer>
+
+<script>
+
+function toggleMenu() {
+    document.getElementById("navigation")
+        .classList.toggle("open");
+}
+
+document.querySelectorAll("#navigation a").forEach(link => {
+    link.addEventListener("click", () => {
+        document.getElementById("navigation")
+            .classList.remove("open");
+    });
+});
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+document.getElementById("contactForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    document.getElementById("message").textContent =
+        "Form layout working! Connect a backend to receive messages.";
+
+});
+
+</script>
+
+</body>
+</html>
